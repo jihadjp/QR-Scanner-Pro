@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="images/logo.jpg" type="image/x-icon" />
-    <title>Privacy Policy - QR Scanner Pro</title>
+    <title>Privacy Policy - QR Code Scanner Pro</title>
 
-    <meta name="description" content="Privacy Policy for QR Scanner Pro Android Application">
-    <meta property="og:title" content="Privacy Policy - QR Scanner Pro">
-    <meta property="og:description" content="Privacy Policy and Data Protection declaration for QR Scanner Pro">
+    <meta name="description" content="Privacy Policy for QR Code Scanner Pro Android Application by AAC TECHNOLOGY">
+    <meta property="og:title" content="Privacy Policy - QR Code Scanner Pro">
+    <meta property="og:description" content="Privacy Policy and Data Protection declaration for QR Code Scanner Pro">
     <meta property="og:image" content="https://qrscanner.pro.jihadjp.com/images/logo.jpg">
     <meta property="og:url" content="https://qr-scanner-proo.web.app/privacy_policy">
 
@@ -148,6 +148,15 @@
             margin-top: 0;
         }
 
+        h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
         p {
             color: var(--text-secondary);
             font-size: 15px;
@@ -210,53 +219,67 @@
     <div class="page-wrap">
         <header class="header">
             <a href="/" class="app-brand">
-                <img src="images/logo.jpg" alt="QR Scanner Pro Logo" class="app-logo">
-                <span class="app-title">QR Scanner Pro</span>
+                <img src="images/logo.jpg" alt="QR Code Scanner Pro Logo" class="app-logo">
+                <span class="app-title">QR Code Scanner Pro</span>
             </a>
             <h1 class="page-heading">Privacy Policy</h1>
-            <p class="last-updated">Effective Date: May 2024 | Last Updated: March 2025</p>
+            <p class="last-updated">Developer: AAC TECHNOLOGY | Effective Date: December 2026</p>
         </header>
 
         <main class="content-card">
             <h2>1. Introduction</h2>
-            <p>Welcome to <strong>QR Scanner Pro</strong> ("the App"). We respect your privacy and are committed to protecting any data processed through your use of our application. This Privacy Policy explains how we handle permissions, data collection, and privacy rights when you use QR Scanner Pro.</p>
+            <p>Welcome to <strong>QR Code Scanner Pro</strong> ("the App"), developed by <strong>AAC TECHNOLOGY</strong>. We value your privacy and are committed to protecting all data processed through your use of our application. This Privacy Policy outlines how our app handles permissions, data processing, cloud uploads, third-party services, and user rights in full compliance with Google Play Developer Policies and Data Safety Guidelines.</p>
 
-            <h2>2. Camera & Photo Permissions</h2>
+            <h2>2. Camera, Media & Storage Permissions</h2>
             <div class="highlight-box">
-                <strong>Zero Camera Data Retention:</strong> All QR codes, barcodes, and images scanned by QR Scanner Pro are processed locally on your device in real-time. Camera frames are never stored, saved, or uploaded to any external server.
+                <strong>Local Scanning Privacy:</strong> Standard QR code and barcode scanning frames captured via your camera are processed locally on your device in real time. Live camera feeds are never recorded, saved, or transmitted to any external server.
             </div>
-            <p>To provide core QR scanning features, the App requests access to your device's hardware and media:</p>
+            <p>To provide core functionalities, QR Code Scanner Pro requests access to device hardware and storage:</p>
             <ul>
-                <li><strong>Camera Permission (android.permission.CAMERA):</strong> Required solely to detect, decode, and scan QR codes and barcodes live through your camera viewfinder.</li>
-                <li><strong>Storage / Media Permission (Optional):</strong> Allows you to select and scan QR codes or barcodes from images saved in your photo gallery.</li>
+                <li><strong>Camera Permission (android.permission.CAMERA):</strong> Used exclusively to scan live QR codes, barcodes, and perform AI text recognition (OCR) via Google ML Kit.</li>
+                <li><strong>Photos / Media Access:</strong> Required when you choose to scan a QR code from an existing gallery image or select a photo/video to generate a QR code.</li>
             </ul>
 
-            <h2>3. Information Collection & Processing</h2>
-            <p>QR Scanner Pro does <strong>not</strong> collect or store personally identifiable information (PII) such as your name, email address, phone number, or physical location. All scanning operation history (if enabled) remains stored exclusively on your local device.</p>
+            <h2>3. Feature-Specific Data Collection & Cloud Uploads</h2>
 
-            <h2>4. Third-Party Services & Analytics</h2>
-            <p>The App integrates trusted third-party SDKs to enable app functionality, display advertisements, and monitor operational stability. These third parties may collect non-personal device information according to their respective privacy policies:</p>
+            <h3>A. Image & Video to QR Generation</h3>
+            <p>When you explicitly use our <strong>Image to QR</strong> or <strong>Video to QR</strong> features to share media files:</p>
             <ul>
-                <li><strong>Google Play Services:</strong> Used for app framework support and essential APIs. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
-                <li><strong>Google AdMob:</strong> Serves non-intrusive advertisements inside the App using standard Google Advertising IDs. <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob Privacy Policies</a></li>
+                <li>The photo or video file you select is securely uploaded over HTTPS (encrypted in transit) to our cloud server.</li>
+                <li>This file is hosted solely to generate a shareable link and its corresponding QR code.</li>
+                <li>Uploaded media files are not sold, analyzed for personal profiling, or shared with unauthorized third parties.</li>
             </ul>
 
-            <h2>5. Data Security</h2>
-            <p>We prioritize your trust. Since QR Scanner Pro does not transmit scanned content or personal data to remote servers, your scanned data stays secure on your personal device.</p>
+            <h3>B. AI Text Recognition (OCR)</h3>
+            <p>Our AI text extraction feature is powered by <strong>Google ML Kit</strong>. Images processed for text recognition are analyzed on-device to convert visual text into digital text (supporting Bengali, English, Hindi, Chinese, and other languages).</p>
+
+            <h3>C. In-App Purchases & Billing</h3>
+            <p>QR Code Scanner Pro offers optional premium features via Google Play In-App Purchases. All monetary transactions are processed securely through <strong>Google Play Billing</strong>. We do not collect or store your credit card details or financial information.</p>
+
+            <h2>4. Third-Party Services & Data Sharing</h2>
+            <p>In alignment with our Google Play <strong>Data Safety Declaration</strong>, certain non-personal device identifiers may be shared with third-party advertising and service providers:</p>
+            <ul>
+                <li><strong>Google AdMob:</strong> Uses device Advertising IDs (GAID) and crash telemetry to deliver, measure, and optimize ads within the app. <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob Data Privacy Guidelines</a></li>
+                <li><strong>Google Play Services & ML Kit:</strong> Enables system framework, machine learning APIs, and security verification. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+            </ul>
+
+            <h2>5. Data Security & Encryption</h2>
+            <p>We take security seriously. All network communications involving cloud uploads or web routing are transmitted using industry-standard **HTTPS encryption (Data is encrypted in transit)**.</p>
 
             <h2>6. Children's Privacy</h2>
-            <p>QR Scanner Pro does not knowingly collect or solicit personal information from anyone under the age of 13. If you believe a child has provided us with personal information, please contact us so we can immediately address the issue.</p>
+            <p>QR Code Scanner Pro is rated for ages 3+ and does not knowingly collect personal information from children under 13 years of age. If you believe child data has been inadvertently provided, please contact us immediately.</p>
 
             <h2>7. Changes to This Privacy Policy</h2>
-            <p>We may update our Privacy Policy periodically to reflect app updates or regulatory changes. Any modifications will be posted on this page with an updated revision date.</p>
+            <p>We may update this Privacy Policy to reflect app updates or regulatory changes. Updated versions will be published directly on this page with an updated revision date.</p>
 
             <h2>8. Contact Us</h2>
-            <p>If you have any questions, suggestions, or concerns regarding this Privacy Policy, please feel free to reach out to us at:</p>
-            <p>📧 Email: <a href="mailto:jihadkhanidle@gmail.com">jihadkhanidle@gmail.com</a></p>
+            <p>If you have any questions, suggestions, or privacy requests regarding QR Code Scanner Pro, please contact us at:</p>
+            <p>📧 Email: <a href="mailto:jihadkhan.dev@gmail.com">jihadkhan.dev@gmail.com</a><br>
+            🏢 Developer: <strong>AAC TECHNOLOGY</strong></p>
         </main>
 
         <div class="footer-note">
-            &copy; 2025 QR Scanner Pro. All rights reserved. | <a href="/">Back to Home</a>
+            &copy; 2026 QR Code Scanner Pro (AAC TECHNOLOGY). All rights reserved. | <a href="/">Back to Home</a>
         </div>
     </div>
 
