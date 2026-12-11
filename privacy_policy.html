@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/logo.jpg" type="image/x-icon" />
+    <title>Privacy Policy - QR Scanner Pro</title>
+
+    <meta name="description" content="Privacy Policy for QR Scanner Pro Android Application">
+    <meta property="og:title" content="Privacy Policy - QR Scanner Pro">
+    <meta property="og:description" content="Privacy Policy and Data Protection declaration for QR Scanner Pro">
+    <meta property="og:image" content="https://qrscanner.pro.jihadjp.com/images/logo.jpg">
+    <meta property="og:url" content="https://qr-scanner-proo.web.app/privacy_policy">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #3D5AFE;
+            --primary-dark: #1A237E;
+            --accent: #00E676;
+            --bg-dark: #09090F;
+            --card-bg: #12121E;
+            --card-border: rgba(61, 90, 254, 0.2);
+            --text-primary: #FFFFFF;
+            --text-secondary: #9EA3B8;
+            --text-muted: #5C6080;
+            --surface: rgba(255,255,255,0.04);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        /* Background Effects */
+        .bg-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-glow::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(61,90,254,0.18) 0%, transparent 70%);
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+
+        /* Grid dots */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .app-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+
+        .app-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--card-border);
+        }
+
+        .app-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .page-heading {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF 0%, #9EA3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .last-updated {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Content Card */
+        .content-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #7B96FF;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        ul {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #7B96FF;
+            text-decoration: underline;
+        }
+
+        .highlight-box {
+            background: rgba(61,90,254,0.08);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .content-card {
+                padding: 24px 20px;
+            }
+            .page-heading {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="page-wrap">
+        <header class="header">
+            <a href="/" class="app-brand">
+                <img src="images/logo.jpg" alt="QR Scanner Pro Logo" class="app-logo">
+                <span class="app-title">QR Scanner Pro</span>
+            </a>
+            <h1 class="page-heading">Privacy Policy</h1>
+            <p class="last-updated">Effective Date: May 2024 | Last Updated: March 2025</p>
+        </header>
+
+        <main class="content-card">
+            <h2>1. Introduction</h2>
+            <p>Welcome to <strong>QR Scanner Pro</strong> ("the App"). We respect your privacy and are committed to protecting any data processed through your use of our application. This Privacy Policy explains how we handle permissions, data collection, and privacy rights when you use QR Scanner Pro.</p>
+
+            <h2>2. Camera & Photo Permissions</h2>
+            <div class="highlight-box">
+                <strong>Zero Camera Data Retention:</strong> All QR codes, barcodes, and images scanned by QR Scanner Pro are processed locally on your device in real-time. Camera frames are never stored, saved, or uploaded to any external server.
+            </div>
+            <p>To provide core QR scanning features, the App requests access to your device's hardware and media:</p>
+            <ul>
+                <li><strong>Camera Permission (android.permission.CAMERA):</strong> Required solely to detect, decode, and scan QR codes and barcodes live through your camera viewfinder.</li>
+                <li><strong>Storage / Media Permission (Optional):</strong> Allows you to select and scan QR codes or barcodes from images saved in your photo gallery.</li>
+            </ul>
+
+            <h2>3. Information Collection & Processing</h2>
+            <p>QR Scanner Pro does <strong>not</strong> collect or store personally identifiable information (PII) such as your name, email address, phone number, or physical location. All scanning operation history (if enabled) remains stored exclusively on your local device.</p>
+
+            <h2>4. Third-Party Services & Analytics</h2>
+            <p>The App integrates trusted third-party SDKs to enable app functionality, display advertisements, and monitor operational stability. These third parties may collect non-personal device information according to their respective privacy policies:</p>
+            <ul>
+                <li><strong>Google Play Services:</strong> Used for app framework support and essential APIs. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
+                <li><strong>Google AdMob:</strong> Serves non-intrusive advertisements inside the App using standard Google Advertising IDs. <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob Privacy Policies</a></li>
+            </ul>
+
+            <h2>5. Data Security</h2>
+            <p>We prioritize your trust. Since QR Scanner Pro does not transmit scanned content or personal data to remote servers, your scanned data stays secure on your personal device.</p>
+
+            <h2>6. Children's Privacy</h2>
+            <p>QR Scanner Pro does not knowingly collect or solicit personal information from anyone under the age of 13. If you believe a child has provided us with personal information, please contact us so we can immediately address the issue.</p>
+
+            <h2>7. Changes to This Privacy Policy</h2>
+            <p>We may update our Privacy Policy periodically to reflect app updates or regulatory changes. Any modifications will be posted on this page with an updated revision date.</p>
+
+            <h2>8. Contact Us</h2>
+            <p>If you have any questions, suggestions, or concerns regarding this Privacy Policy, please feel free to reach out to us at:</p>
+            <p>📧 Email: <a href="mailto:jihadkhanidle@gmail.com">jihadkhanidle@gmail.com</a></p>
+        </main>
+
+        <div class="footer-note">
+            &copy; 2025 QR Scanner Pro. All rights reserved. | <a href="/">Back to Home</a>
+        </div>
+    </div>
+
+</body>
+</html>
