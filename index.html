@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="images/logo.jpg" type="image/x-icon" />
+    <title>QR Scanner Pro - App</title>
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:title" content="View Shared Image - QR Scanner Pro">
+    <meta property="og:description" content="Open this image in QR Scanner Pro app">
+    <meta property="og:image" content="https://qrscanner.pro.jihadjp.com/images/logo.jpg">
+    <meta property="og:url" content="https://qrscanner.pro.jihadjp.com/">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="View Shared Image - QR Scanner Pro">
+    <meta name="twitter:image" content="https://qrscanner.pro.jihadjp.com/images/logo.jpg">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #3D5AFE;
+            --primary-dark: #1A237E;
+            --accent: #00E676;
+            --bg-dark: #09090F;
+            --card-bg: #12121E;
+            --card-border: rgba(61, 90, 254, 0.2);
+            --text-primary: #FFFFFF;
+            --text-secondary: #9EA3B8;
+            --text-muted: #5C6080;
+            --surface: rgba(255,255,255,0.04);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-dark);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Background Effects */
+        .bg-glow {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .bg-glow::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(61,90,254,0.18) 0%, transparent 70%);
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+        .bg-glow::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,230,118,0.08) 0%, transparent 70%);
+            bottom: 0;
+            right: -100px;
+            border-radius: 50%;
+        }
+
+        /* Grid dots */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px 60px;
+        }
+
+        /* ── HEADER BADGE ── */
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(61,90,254,0.12);
+            border: 1px solid rgba(61,90,254,0.3);
+            border-radius: 100px;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #7B96FF;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            animation: fadeDown 0.6s ease both;
+        }
+        .badge-dot {
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 6px var(--accent);
+            animation: pulse 2s ease infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        /* ── APP ICON ── */
+        .app-icon-wrap {
+            position: relative;
+            margin-bottom: 24px;
+            animation: fadeDown 0.6s 0.1s ease both;
+        }
+        .app-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 26px;
+            background: linear-gradient(145deg, #3D5AFE, #1A237E);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 1px rgba(61,90,254,0.4), 0 20px 60px rgba(61,90,254,0.4);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .app-icon:hover {
+            transform: scale(1.05) translateY(-4px);
+            box-shadow: 0 0 0 1px rgba(61,90,254,0.6), 0 30px 80px rgba(61,90,254,0.5);
+        }
+        .app-icon img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 26px;
+        }
+        .app-icon svg {
+            width: 56px; height: 56px;
+            fill: white;
+        }
+        .icon-ring {
+            position: absolute;
+            inset: -8px;
+            border-radius: 34px;
+            border: 1px solid rgba(61,90,254,0.2);
+            animation: ringPulse 3s ease infinite;
+        }
+        @keyframes ringPulse {
+            0%,100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.1; transform: scale(1.04); }
+        }
+
+        /* ── APP INFO ── */
+        .app-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            background: linear-gradient(135deg, #fff 30%, #7B96FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            animation: fadeDown 0.6s 0.2s ease both;
+        }
+        .app-tagline {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            animation: fadeDown 0.6s 0.25s ease both;
+        }
+        .app-meta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            animation: fadeDown 0.6s 0.3s ease both;
+        }
+        .meta-chip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .meta-chip svg { width: 14px; height: 14px; fill: currentColor; }
+        .rating-star { color: #FFB300; }
+
+        .divider-dot {
+            width: 3px; height: 3px;
+            background: var(--text-muted);
+            border-radius: 50%;
+        }
+
+        /* ── SCREENSHOTS ── */
+        .screenshots-section {
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 36px;
+            text-align: center;
+            animation: fadeDown 0.6s 0.35s ease both;
+        }
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+        .screenshots-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            scroll-snap-type: x mandatory;
+            justify-content: center;
+        }
+        .screenshots-scroll::-webkit-scrollbar { display: none; }
+
+        .screenshot-card {
+            flex-shrink: 0;
+            width: 140px;
+            height: 248px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--card-border);
+            background: var(--card-bg);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+            scroll-snap-align: start;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .screenshot-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(61,90,254,0.25);
+            border-color: rgba(61,90,254,0.5);
+        }
+        .screenshot-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+        /* Fallback placeholder if image fails */
+        .screenshot-placeholder {
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(160deg, #12121E, #1A1A2E);
+        }
+        .screenshot-placeholder svg {
+            width: 32px; height: 32px;
+            fill: rgba(61,90,254,0.5);
+        }
+        .screenshot-placeholder span {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ── MAIN CARD ── */
+        .main-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 28px;
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 24px;
+            animation: fadeDown 0.6s 0.4s ease both;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+        }
+
+        .shared-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        /* Image Preview */
+        #imagePreview {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--card-border);
+            display: none;
+        }
+
+        /* Loading */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            color: #7B96FF;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .spinner {
+            width: 20px; height: 20px;
+            border: 2px solid rgba(61,90,254,0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            flex-shrink: 0;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Message */
+        .message {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            color: white;
+            text-decoration: none;
+            padding: 15px 24px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.01em;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .btn:hover::after { opacity: 1; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn:active { transform: translateY(0); }
+        .btn:last-child { margin-bottom: 0; }
+
+        .btn svg {
+            width: 20px; height: 20px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        .open-app-btn {
+            background: linear-gradient(135deg, #00C853, #00E676);
+            box-shadow: 0 4px 20px rgba(0,200,83,0.35);
+            color: #fff;
+        }
+        .open-app-btn:hover {
+            box-shadow: 0 8px 32px rgba(0,200,83,0.5);
+        }
+
+        .playstore-btn {
+            background: linear-gradient(135deg, #3D5AFE, #5C6BC0);
+            box-shadow: 0 4px 20px rgba(61,90,254,0.35);
+        }
+        .playstore-btn:hover {
+            box-shadow: 0 8px 32px rgba(61,90,254,0.5);
+        }
+
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 14px 0;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .or-divider::before,
+        .or-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+        }
+
+        /* ── FEATURES STRIP ── */
+        .features-strip {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 420px;
+            margin-bottom: 32px;
+            animation: fadeDown 0.6s 0.45s ease both;
+        }
+        .feature-pill {
+            flex: 1;
+            background: var(--surface);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+        .feature-text {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        /* ── FOOTER ── */
+        .footer {
+            text-align: center;
+            animation: fadeDown 0.6s 0.5s ease both;
+        }
+        .footer-brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+        .footer-brand strong {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .footer-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s ease;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+        .footer-link:hover {
+            color: #7B96FF;
+            background: rgba(61,90,254,0.08);
+        }
+        .footer-sep {
+            color: rgba(255,255,255,0.1);
+            font-size: 10px;
+        }
+        .developer-credit {
+            margin-top: 16px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .developer-credit a {
+            color: #7B96FF;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Hidden utility */
+        .hidden { display: none !important; }
+
+        /* Animations */
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 460px) {
+            .app-name { font-size: 26px; }
+            .screenshot-card { width: 120px; height: 213px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="page-wrap">
+
+    <!-- Badge -->
+    <div class="header-badge">
+        <span class="badge-dot"></span>
+        Share via App
+    </div>
+
+    <!-- App Icon -->
+    <div class="app-icon-wrap">
+        <div class="icon-ring"></div>
+        <div class="app-icon">
+            <img src="images/logo.jpg" alt="QR Scanner Pro"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <svg style="display:none" viewBox="0 0 24 24">
+                <path d="M3 11h2v2H3zm4-6h2v2H7zM3 5h2v2H3zm0 2h2v2H3zm2 4h2v2H5zM3 9h2v2H3zm4 0h2v2H7zm0 4h2v2H7zm2-4h2v2H9zm0 2h2v2H9zm0 2h2v2H9zM15 5h2v2h-2zm2 0h2v2h-2zm2 0h2v2h-2zm-4 2h2v2h-2zm4 0h2v2h-2zm-4 2h2v2h-2zm2 0h2v2h-2zm2 0h2v2h-2zM3 15h2v2H3zm2 0h2v2H5zm-2 2h2v2H3zm2 0h2v2H5zm-2 2h2v2H3zm2 0h2v2H5zm2-4h2v2H7zm0 4h2v2H7zm2-4h2v2H9zm0 2h2v2H9zm0 2h2v2H9z"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- App Name & Meta -->
+    <h1 class="app-name">QR Scanner Pro</h1>
+    <p class="app-tagline">Scan & Create QR Codes Instantly</p>
+    <div class="app-meta">
+        <div class="meta-chip">
+            <svg class="rating-star" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            4.8
+        </div>
+        <div class="divider-dot"></div>
+        <div class="meta-chip">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+            Free
+        </div>
+        <div class="divider-dot"></div>
+        <div class="meta-chip">
+            <svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.16-.65-.06-.83.22l-1.88 3.24c-2.86-1.21-6.08-1.21-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.17-.37.54-.22.83L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25zm10 0c-.69 0-1.25-.56-1.25-1.25s.56-1.25 1.25-1.25 1.25.56 1.25 1.25-.56 1.25-1.25 1.25z"/></svg>
+            Android
+        </div>
+    </div>
+
+    <!-- Screenshots -->
+    <div class="screenshots-section">
+        <p class="section-label">App Screenshots</p>
+        <div class="screenshots-scroll">
+
+            <!-- Screenshot 1 -->
+            <div class="screenshot-card">
+                <img src="images/ss1.png" alt="Screenshot 1"
+                     onerror="this.parentElement.innerHTML=buildPlaceholder('Scan QR')">
+            </div>
+
+            <!-- Screenshot 2 -->
+            <div class="screenshot-card">
+                <img src="images/ss2.png" alt="Screenshot 2"
+                     onerror="this.parentElement.innerHTML=buildPlaceholder('Generate')">
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Main CTA Card -->
+    <div class="main-card">
+        <p class="shared-label">Shared with you</p>
+
+        <img id="imagePreview" src="images/ss1.png"
+             onerror="this.style.display='none'"
+             onload="this.style.display='block'">
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <span>Opening QR Scanner Pro…</span>
+        </div>
+
+        <p class="message hidden" id="message">
+            QR Scanner Pro isn't installed on your device yet. Download it free from Google Play Store!
+        </p>
+
+        <a href="qrscannerpro://image/unknown"
+           id="openAppBtn"
+           class="btn open-app-btn hidden">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+            Open in App
+        </a>
+
+        <div class="or-divider hidden" id="divider">or</div>
+
+        <a href="https://play.google.com/store/apps/details?id=com.jptechgenius.qrscanner"
+           id="playstoreBtn"
+           class="btn playstore-btn hidden">
+            <svg viewBox="0 0 24 24"><path d="M3.18 23.76c.37.21.8.22 1.18.04L16.62 12 4.36.2c-.38-.18-.81-.17-1.18.04C2.43.46 2 1.1 2 1.82v20.36c0 .72.43 1.36 1.18 1.58zM17.62 13.12l2.97 1.7-2.61-2.61-.36.91zm2.97-3.94-2.97 1.7.36.91 2.61-2.61zm-3.33 2.15L5.14 1.26l12.12 7.04-2 3.64 2-3.64-2 3.82zm-12.12 9.47 12.12-10.07-2-3.82 2 3.64L5.14 22.74z"/></svg>
+            Get on Google Play — Free
+        </a>
+    </div>
+
+    <!-- Feature Pills -->
+    <div class="features-strip">
+        <div class="feature-pill">
+            <div class="feature-icon">⚡</div>
+            <div class="feature-text">Instant Scan</div>
+        </div>
+        <div class="feature-pill">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-text">Private & Safe</div>
+        </div>
+        <div class="feature-pill">
+            <div class="feature-icon">🎨</div>
+            <div class="feature-text">QR Creator</div>
+        </div>
+        <div class="feature-pill">
+            <div class="feature-icon">📋</div>
+            <div class="feature-text">History</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p class="footer-brand">QR Scanner Pro &mdash; by <strong>Jihad</strong></p>
+        <div class="footer-links">
+            <a href="https://qr-scanner-proo.web.app/privacy_policy" class="footer-link" target="_blank" rel="noopener">
+                Privacy Policy
+            </a>
+            <span class="footer-sep">·</span>
+            <a href="https://play.google.com/store/apps/details?id=com.jptechgenius.qrscanner" class="footer-link" target="_blank" rel="noopener">
+                Play Store
+            </a>
+            <span class="footer-sep">·</span>
+            <a href="/cdn-cgi/l/email-protection#3e4d4b4e4e514c4a7e5457565f5a544e105d5153" class="footer-link">
+                Contact
+            </a>
+        </div>
+        <p class="developer-credit">Developed with ❤️ by Jihad</p>
+    </div>
+
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    // Placeholder builder for missing screenshots
+    function buildPlaceholder(label) {
+        return `<div class="screenshot-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M3 11h2v2H3zm4-6h2v2H7zM3 5h2v2H3zm0 2h2v2H3zm2 4h2v2H5zM3 9h2v2H3zm4 0h2v2H7zm0 4h2v2H7zm2-4h2v2H9zm0 2h2v2H9zm0 2h2v2H9zM15 5h2v2h-2zm2 0h2v2h-2zm2 0h2v2h-2zm-4 2h2v2h-2zm4 0h2v2h-2zm-4 2h2v2h-2zm2 0h2v2h-2zm2 0h2v2h-2zM3 15h2v2H3zm2 0h2v2H5zm-2 2h2v2H3zm2 0h2v2H5zm-2 2h2v2H3zm2 0h2v2H5zm2-4h2v2H7zm0 4h2v2H7zm2-4h2v2H9zm0 2h2v2H9zm0 2h2v2H9z"/></svg>
+            <span>${label}</span>
+        </div>`;
+    }
+
+    const deepLink   = 'qrscannerpro://image/unknown';
+    const intentUrl  = 'intent://image/unknown#Intent;scheme=qrscannerpro;package=com.jptechgenius.qrscanner;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.jptechgenius.qrscanner;end';
+    const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.jptechgenius.qrscanner';
+
+    const ua = navigator.userAgent || '';
+    const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+
+    const loading      = document.getElementById('loading');
+    const message      = document.getElementById('message');
+    const openAppBtn   = document.getElementById('openAppBtn');
+    const divider      = document.getElementById('divider');
+    const playstoreBtn = document.getElementById('playstoreBtn');
+
+    function showButtons() {
+        loading.classList.add('hidden');
+        message.classList.remove('hidden');
+        openAppBtn.classList.remove('hidden');
+        divider.classList.remove('hidden');
+        playstoreBtn.classList.remove('hidden');
+    }
+
+    if (isMobile) {
+        if (isAndroid) {
+            window.location.href = intentUrl;
+        } else {
+            window.location.href = deepLink;
+        }
+        setTimeout(showButtons, 2500);
+        document.addEventListener('visibilitychange', () => {
+            // App opened — do nothing
+        });
+    } else {
+        // Desktop view
+        loading.innerHTML = '<span>📱 Open this link on your Android phone</span>';
+        message.textContent = 'Scan the QR code of this page with your phone, or download QR Scanner Pro on your Android device.';
+        message.classList.remove('hidden');
+        playstoreBtn.classList.remove('hidden');
+        loading.classList.add('hidden');
+    }
+</script>
+
+</body>
+</html>

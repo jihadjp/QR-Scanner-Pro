@@ -1,0 +1,14 @@
+# Firebase
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+
+# IDE & Editors
+.idea/
+*.iml
+.vscode/
+
+# OS Files
+Thumbs.db
+.DS_Store
